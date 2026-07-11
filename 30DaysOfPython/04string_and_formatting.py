@@ -122,7 +122,7 @@ def training():
         newAdvice := advice.replace('because because because', '')
     )                                                                                     #25 and 27
     print(advice.find('because'))                                                         #26
-    print(company.startswith('Coding'))                                                   #28
+    print(company.startswith('Coding'))                                                   #28k
     print(company.endswith('coding'))                                                     #29
     dirty = '   Coding For All      '                                                     #30
     print(dirty.strip())                                                                  #30 strip/lstrip/rstrip
