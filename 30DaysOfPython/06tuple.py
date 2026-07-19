@@ -41,8 +41,8 @@ print('\n')
 #Level 2
 
 siblings, parents = family_members[:8], family_members[8:]
-# print(siblings)
-# print(parents)
+print(siblings)
+print(parents)
 fruits = ('apel', 'mangga', 'jeruk')
 vegetables = ('kol', 'sawi', 'petai')
 animal_products = ('susu', 'keju', 'telur')
@@ -51,7 +51,7 @@ food_stuff_tp = fruits + vegetables + animal_products
 print(food_stuff_tp)
 food_stuff_lt = list(food_stuff_tp)
 middle_item_tp = food_stuff_tp[1:-1]
-print(middle_item_tp)
+print(middle_item_tp)                                                                     #Consider that this is an error of understanding the command
 #OR
 middle_item_tp = food_stuff_tp[len(food_stuff_tp)//2]
 print(middle_item_tp)
