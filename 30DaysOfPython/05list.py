@@ -59,22 +59,22 @@ ages = [19, 22, 19, 24, 20, 25, 26, 24, 25, 24]
 """
 
 #Exercise begins!
-lst = list()                                                                              #1
-print(lst)                                                                                #1
-lst = ['Python', 'PHP', 'SQL', 'Javascript', 'Java']                                      #2
-print(lst)                                                                                #2
-print(len(lst))                                                                           #3
-first, *middle, last, = lst                                                               #4
+lst = list()                                                #1
+print(lst)                                                  #1
+lst = ['Python', 'PHP', 'SQL', 'Javascript', 'Java']        #2
+print(lst)                                                  #2
+print(len(lst))                                             #3
+first, *middle, last, = lst                                 #4
 print(f"{first} and then {', '.join(middle)}, and last but not least is {last}")          #4
 mixed_data_types = ['Antonio', 99, 182, 'Not Married', 'Indonesia']                       #5
 it_companies = ['Facebook', 'Google', 'Microsoft', 'Apple', 'IBM', 'Oracle', 'Amazon']    #6
-print(mixed_data_types)                                                                   #7
-print(it_companies)                                                                       #7
-print(f"The number of companies are {len(it_companies)}")                                 #8
-firstCompany, *middleCompany, lastCompany = it_companies                                  #9
+print(mixed_data_types)                                     #7
+print(it_companies)                                         #7
+print(f"The number of companies are {len(it_companies)}")   #8
+firstCompany, *middleCompany, lastCompany = it_companies    #9
 print(f"The first company is {firstCompany}, the middle are {', '.join(middleCompany)}. And the last one is {lastCompany}") #9
 #challenge myself with adding ',' in the last .join(middleCompany)
-def tidyWriting():                                                                        #9
+def tidyWriting():                                          #9
     #access it_companies variable from above, since it is global by default
     if len(middleCompany) > 1:
         middle_str = ', '.join(middleCompany[:-1]) + ' and ' + middleCompany[-1]
@@ -83,50 +83,51 @@ def tidyWriting():                                                              
 
     print(f"The first company is {firstCompany}, the middle are {middle_str}. And the last one is {lastCompany}")
 
-tidyWriting()                                                                             #9
-it_companies[0] = "Tesla"                                                                 #10
-print(it_companies)                                                                       #10
-it_companies.append('IT')                                                                 #11
-print(it_companies)                                                                       #11
-it_companies.insert(3, 'IT')                                                              #12
-print(it_companies)                                                                       #12
-it_companies[1] = it_companies[1].upper()                                                 #13 This need to re-assign the item which is a string, string is immutable
-print(it_companies)                                                                       #13
-itCompanies = '#; '.join(it_companies)                                                    #14
-print(itCompanies)                                                                        #14
-print('Tesla' in itCompanies)                                                             #15
-print('Tesla' in it_companies)                                                            #15
-print('Nvidia' in it_companies)                                                           #15
+tidyWriting()                                               #9
+it_companies[0] = "Tesla"                                   #10
+print(it_companies)                                         #10
+it_companies.append('IT')                                   #11
+it_companies.extend(['Exxome', 'Xeon', 'Carrela'])          #IMPORTANT: To insert multiple item, you need to use extend() where the vlaue is an iteration
+print(it_companies)                                         #11
+it_companies.insert(3, 'IT')                                #12
+print(it_companies)                                         #12
+it_companies[1] = it_companies[1].upper()                   #13 This need to re-assign the item which is a string, string is immutable
+print(it_companies)                                         #13
+itCompanies = '#; '.join(it_companies)                      #14
+print(itCompanies)                                          #14
+print('Tesla' in itCompanies)                               #15
+print('Tesla' in it_companies)                              #15
+print('Nvidia' in it_companies)                             #15
 # sortedCompany = it_companies.sort() ==> This won't work because it modify the list, not returning any value
 # print(sortedCompany) This is non-activated, since we use the original list below
-it_companies.sort()                                                                       #16
-print(it_companies)                                                                       #16
-it_companies.reverse()                                                                    #17
-print(it_companies)                                                                       #17
-it_companies = it_companies[3:]                                                           #18 Slice is a read-only, need to re-assign
-print(it_companies)                                                                       #18
-it_companies = it_companies[:-3]                                                          #19 Just reverse it
-print(it_companies)                                                                       #19
+it_companies.sort()                                         #16
+print(it_companies)                                         #16
+it_companies.reverse()                                      #17
+print(it_companies)                                         #17
+it_companies = it_companies[3:]                             #18 Slice is a read-only, need to re-assign
+print(it_companies)                                         #18
+it_companies = it_companies[:-3]                            #19 Just reverse it
+print(it_companies)                                         #19
 #first take on #20
 # it_companies = it_companies[:1] + it_companies[1+1:]
 # You could have use pop() ==> This modify the list
 it_companies.pop(len(it_companies)//2)
-print(it_companies)                                                                       #20
-it_companies.pop(0)                                                                       #21 #22 #23 
-print(it_companies)                                                                       #21
-it_companies.clear()                                                                      #24
-print(it_companies)                                                                       #24
-del it_companies                                                                          #25
+print(it_companies)                                         #20
+it_companies.pop(0)                                         #21 #22 #23 
+print(it_companies)                                         #21
+it_companies.clear()                                        #24
+print(it_companies)                                         #24
+del it_companies                                            #25
 # print(it_companies) CAN'T because destroyed                                                                       #25
-front_end = ['HTML', 'CSS', 'JS', 'React', 'Redux'] #26
-back_end = ['Node','Express', 'MongoDB'] #26
+front_end = ['HTML', 'CSS', 'JS', 'React', 'Redux']         #26
+back_end = ['Node','Express', 'MongoDB']                    #26
 print(joinedStack := ', '.join(front_end)+', '+', '.join(back_end))#26 using walrus for dense answer. Question: Is this a safe practice?
-print(joinedStack) #okay the variable is here ##EDIT: Wrong logic, this makes it becomes string
+print(joinedStack)                                          #okay the variable is here ##EDIT: Wrong logic, this makes it becomes string
 # full_stack = joinedStack.copy() #the lesson says it is safer to use copy() so we would not modify the original variable, that this is a duplicate (not a reference toward the original)
-full_stack = front_end + back_end #26
-full_stack.insert(full_stack.index('Redux')+1, 'Python') #How do I insert multiple items? Forgot
-full_stack.insert(full_stack.index('Redux')+1, 'SQL') #How do I insert multiple items? Forgot
-print(full_stack) #27
+full_stack = front_end + back_end                           #26
+full_stack.insert(full_stack.index('Redux')+1, 'Python')    #How do I insert multiple items? Forgot
+full_stack.insert(full_stack.index('Redux')+1, 'SQL')       #How do I insert multiple items? Forgot
+print(full_stack)                                           #27
 
 # Exercise Level 2
 ages = [19, 22, 19, 24, 20, 25, 26, 24, 25, 24]
@@ -134,7 +135,7 @@ ages.sort()
 print(ages)
 print(min := min(ages))
 print(max := max(ages))
-print(ages[len(ages)//2]) #easiest median after sort? Just have to remember sort it first
+print(ages[len(ages)//2])                                   #easiest median after sort? Just have to remember sort it first
 print(average := sum(ages)/len(ages))
 print(f"The range is {max-min}")
 
@@ -158,10 +159,10 @@ url = "https://raw.githubusercontent.com/Asabeneh/30-Days-Of-Python/master/data/
 response = requests.get(url)
 exec(response.text)
 
-print(countries) #For control group to see if division for firstEqual and lastEqual works or not
+print(countries)                                            #For control group to see if division for firstEqual and lastEqual works or not
 print('\n')
 print(countries[len(countries)//2])
-print(len(countries)%2) #It's not even
+print(len(countries)%2)                                     #It's not even
 firstEqual = countries[:len(countries)//2]
 lastEqual = countries[len(countries)//2+1:]
 print('\n')
@@ -175,3 +176,4 @@ print(aCountry)
 print(bCountry)
 print(cCountry)
 print(scandic)
+print(scandic.index('Sweden'))
